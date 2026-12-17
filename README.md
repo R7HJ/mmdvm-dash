@@ -31,8 +31,9 @@ MQTTLevel=1
 [MQTT]
 ....
 Name=mmdvm
+```
 
-
+```bash
 mcedit /opt/DMRGateway/DMRGateway.ini
 
 [Log]
@@ -42,8 +43,9 @@ MQTTLevel=1
 [MQTT]
 ....
 Name=dmrgw
+```
 
-
+```bash
 mcedit /opt/YSFClients/YSFGateway/YSFGateway.ini
 
 [Log]
