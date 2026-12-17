@@ -45,7 +45,7 @@ mcedit /opt/YSFClients/YSFGateway/YSFGateway.ini
 MQTTLevel=1
 ```
 
-Cоздайте конфигурацию для mqtt.
+Cоздайте конфигурацию для mqtt-брокера.
 
 ```bash
 sudo mcedit /etc/mosquitto/conf.d/mmdvm.conf
