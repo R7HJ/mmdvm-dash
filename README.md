@@ -1,7 +1,7 @@
 ## mmdvm-dash
 Лёгкий дашборд на python, для [обновлённого MMDVM-Host](https://github.com/g4klx), работающий через MQTT и не изнашивающий SD-карту!
 
-[Статья](#) о том как собрать из исходников DV точку доступа.
+Сначала [прочитайте статью](#) о том как собрать из исходников DV точку доступа.
 
 ### Установка
 
@@ -10,6 +10,8 @@ sudo apt update
 sudo apt install -y mosquitto jq
 sudo apt install -y python3-fastapi python3-uvicorn python3-paho-mqtt
 ```
+Теперь клонируем репозитарий
+
 ```
 cd /opt/
 git clone https://github.com/R7HJ/mmdvm-dash.git
