@@ -70,7 +70,4 @@ sudo systemctl restart mosquitto
 sudo systemctl enable mosquitto
 ```
 
-- [x] Чтобы видеть уровни сигналов из эфира - заполните файл /opt/MMDVM-Host/RSSI.dat
-- [x] Чтобы вместо DMR ID видеть позывные - обновите файл /opt/MMDVM-Host/DMRIds.dat
-
 R7HJ *(BM TG 250617)*
