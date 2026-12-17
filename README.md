@@ -19,7 +19,7 @@ cd /opt/
 git clone https://github.com/R7HJ/mmdvm-dash.git
 ```
 
-В конфигурационных файлах всех модулей, нужно внести изменения указанные ниже. Важно правильно задать  Name= так как дашборд будет их искать!
+В конфигурационных файлах всех модулей, нужно активировать MQTTLevel.
 
 ```bash
 mcedit /opt/MMDVM-Host/MMDVM-Host.ini
@@ -27,10 +27,6 @@ mcedit /opt/MMDVM-Host/MMDVM-Host.ini
 [Log]
 ....
 MQTTLevel=1
-
-[MQTT]
-....
-Name=mmdvm
 ```
 
 ```bash
@@ -39,10 +35,6 @@ mcedit /opt/DMRGateway/DMRGateway.ini
 [Log]
 ....
 MQTTLevel=1
-
-[MQTT]
-....
-Name=dmrgw
 ```
 
 ```bash
@@ -51,10 +43,6 @@ mcedit /opt/YSFClients/YSFGateway/YSFGateway.ini
 [Log]
 ....
 MQTTLevel=1
-
-[MQTT]
-....
-Name=ysfgw
 ```
 
 Cоздайте конфигурацию для mqtt.
