@@ -19,7 +19,43 @@ cd /opt/
 git clone https://github.com/R7HJ/mmdvm-dash.git
 ```
 
-В конфигурационных файлах всех модулей включите MQTTLevel=1 и создайте конфигурацию для mqtt.
+В конфигурационных файлах всех модулей, нужно внести изменения указанные ниже. Важно правильно задать  Name= так как дашборд будет их искать!
+
+```bash
+mcedit /opt/MMDVM-Host/MMDVM-Host.ini
+
+[Log]
+....
+MQTTLevel=1
+
+[MQTT]
+....
+Name=mmdvm
+
+
+mcedit /opt/DMRGateway/DMRGateway.ini
+
+[Log]
+....
+MQTTLevel=1
+
+[MQTT]
+....
+Name=dmrgw
+
+
+mcedit /opt/YSFClients/YSFGateway/YSFGateway.ini
+
+[Log]
+....
+MQTTLevel=1
+
+[MQTT]
+....
+Name=ysfgw
+```
+
+Cоздайте конфигурацию для mqtt.
 
 ```bash
 sudo mcedit /etc/mosquitto/conf.d/mmdvm.conf
