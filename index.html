@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMDVM MQTT Monitor</title>
+<style>
+  :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --tx: #ef4444; --ok: #22c55e; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
+  .container { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+  .card { background: var(--card); border-radius: 10px; padding: 16px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2); }
+  h2 { margin: 0 0 12px 0; font-size: 1.05rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .banner { font-size: 1.3rem; font-weight: 700; padding: 14px; border-radius: 8px; background: #0b1120; border-left: 5px solid var(--ok); }
+  .banner.active { border-left-color: var(--tx); background: #2a1215; color: #fca5a5; }
+  .services { display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge { background: #0f172a; padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; border: 1px solid #334155; }
+  .badge span { color: var(--accent); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #334155; }
+  th { color: var(--muted); font-weight: 600; }
+  .logs { font-family: monospace; font-size: 0.82rem; max-height: 240px; overflow-y: auto; background: #0b1120; padding: 10px; border-radius: 6px; color: #cbd5e1; }
+  .log-line { margin-bottom: 4px; border-bottom: 1px solid #1e293b; padding-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <!-- h2>Статус в эфире</h2 -->
+    <div id="live-banner" class="banner">🔵 эфир свободен</div>
+  </div>
+
+  <div class="card">
+    <!-- h2>Топики</h2 -->
+    <div id="services" class="services">ожидание пакетов от сервисов...</div>
+  </div>
+
+  <div class="card">
+    <!-- h2>Последние передачи</h2 -->
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Время</th><th>Сервис</th><th>Режим</th><th>Позывной</th><th>TG / Цель</th><th>Длит.</th><th>Loss</th><th>BER</th><th>RSSI</th></tr>
+        </thead>
+        <tbody id="lh-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <!-- h2>Лог</h2 -->
+    <div id="logs" class="logs"></div>
+  </div>
+</div>
+
+<script>
+const es = new EventSource('/events');
+const banner = document.getElementById('live-banner');
+const servicesDiv = document.getElementById('services');
+const lhBody = document.getElementById('lh-body');
+const logsDiv = document.getElementById('logs');
+
+function renderState(s) {
+  if (s.active_tx) {
+    const t = s.active_tx;
+    banner.className = 'banner active';
+    banner.textContent = `🔴 В ЭФИРЕ [${t.mode}]: ${t.callsign} → ${t.target} ${t.service}`;
+  } else {
+    banner.className = 'banner';
+    banner.textContent = '🔵 Эфир свободен';
+  }
+
+  const svcs = Object.entries(s.services);
+  if (svcs.length) {
+    servicesDiv.innerHTML = svcs.map(([name, info]) =>
+      `<div class="badge"><span>${name}</span>: ${info.summary} <small style="color:#64748b">(${info.updated})</small></div>`
+    ).join('');
+  }
+
+  lhBody.innerHTML = s.last_heard.map(r => `
+    <tr>
+      <td>${r.time}</td><td>${r.service}</td><td><b>${r.mode}</b></td>
+      <td style="color:#38bdf8;font-weight:700">${r.callsign}</td>
+      <td>${r.target}</td><td>${r.duration}</td><td>${r.loss || '-'}</td><td>${r.ber}</td><td>${r.rssi || '-'}</td>
+    </tr>
+  `).join('');
+
+  logsDiv.innerHTML = s.raw_logs.map(l => `<div class="log-line">${l}</div>`).join('');
+}
+
+es.onmessage = (e) => {
+  const msg = JSON.parse(e.data);
+  if (msg.type === 'state') renderState(msg.data);
+  if (msg.type === 'log') {
+    const div = document.createElement('div');
+    div.className = 'log-line';
+    div.textContent = msg.data;
+    logsDiv.prepend(div);
+    if (logsDiv.children.length > 30) logsDiv.lastChild.remove();
+  }
+};
+</script>
+<br>
+<div align="center">r7hj ©️ mmdvm mqtt monitor</div>
+</body>
+</html>
