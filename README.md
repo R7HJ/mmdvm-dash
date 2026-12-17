@@ -1,5 +1,5 @@
 ## mmdvm-dash
-Лёгкий дашборд на python, для [обновлённого MMDVM-Host](https://github.com/g4klx), работающий через MQTT и не изнашивающий SD-карту в Raspberry Pi!
+Лёгкий дашборд (монитор) на python, для [обновлённого MMDVM-Host](https://github.com/g4klx), работающий через MQTT и не изнашивающий SD-карту в Raspberry Pi!
 
 Сначала [прочитайте статью](#) о том как собрать из исходников DV точку доступа.
 
@@ -12,16 +12,16 @@ sudo apt update
 sudo apt install -y mosquitto jq
 sudo apt install -y python3-fastapi python3-uvicorn python3-paho-mqtt
 ```
-Теперь клонируем репозитарий
+Теперь клонируем проект
 
-```
+```bash
 cd /opt/
 git clone https://github.com/R7HJ/mmdvm-dash.git
 ```
 
 В конфигурационных файлах всех модулей включите MQTTLevel=1 и создайте конфигурацию для mqtt.
 
-```
+```bash
 sudo mcedit /etc/mosquitto/conf.d/mmdvm.conf
 
 listener 1883 127.0.0.1
@@ -32,16 +32,18 @@ log_dest none
 
 Для запуска используем строку ниже. Запуск происходит от текущего пользователя.
 
-```
+```bash
 python3 /opt/mmdvm-dash/mmdvm_dash.py > /dev/null 2>&1 &
 ```
 
 Отдельный HTTP сервер ставить нее нужно!
 Перезапустим mqtt и зайдём браузером на http://ip-вашей-raspberry:8080 (не https а именно http). 
 
-```
+```bash
 sudo systemctl restart mosquitto
 sudo systemctl enable mosquitto
 ```
+
+Чтобы видеть уровни сигналов из эфира, заполните файл /opt/MMDVM-Host/RSSI.dat
 
 Чтобы вместо DMR ID были видны позывные, нужно обновить файл /opt/MMDVM-Host/DMRIds.dat
