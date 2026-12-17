@@ -44,6 +44,6 @@ sudo systemctl restart mosquitto
 sudo systemctl enable mosquitto
 ```
 
-Чтобы видеть уровни сигналов из эфира, заполните файл /opt/MMDVM-Host/RSSI.dat
+1. Чтобы видеть уровни сигналов из эфира - заполните файл /opt/MMDVM-Host/RSSI.dat
 
-Чтобы вместо DMR ID были видны позывные, нужно обновить файл /opt/MMDVM-Host/DMRIds.dat
+2. Чтобы вместо DMR ID видеть позывные - обновите файл /opt/MMDVM-Host/DMRIds.dat
