@@ -28,13 +28,14 @@ persistence false
 log_dest none
 ```
 
-Добавим в конец bash-скрипта, строку
+Для запуска используем строку ниже. Запуск происходит от текущего пользователя.
 
 ```
 python3 /opt/mmdvm-dash/mmdvm_dash.py > /dev/null 2>&1 &
 ```
 
-Перезапустим mqtt и зайдём браузером на http://ip-вашей-raspberry:8080 (не https а именно http)
+Отдельный HTTP сервер ставить нее нужно!
+Перезапустим mqtt и зайдём браузером на http://ip-вашей-raspberry:8080 (не https а именно http). 
 
 ```
 sudo systemctl restart mosquitto
