@@ -1,2 +1,31 @@
-## mmdvm-dash ##
+## mmdvm-dash
 Лёгкий дашборд на python, для [обновлённого MMDVM-Host](https://github.com/g4klx), работающий через MQTT и не изнашивающий SD-карту!
+
+[Статья](#) о том как собрать из исходников DV точку доступа.
+
+###Установка
+
+```bash
+sudo apt update
+sudo apt install -y mosquitto jq
+sudo apt install -y python3-fastapi python3-uvicorn python3-paho-mqtt
+```
+
+cd /opt/
+git clone https://github.com/R7HJ/mmdvm-dash.git
+В конфигурационных файлах всех модулей включите MQTTLevel=1 и создайте конфигурацию для mqtt.
+
+sudo mcedit /etc/mosquitto/conf.d/mmdvm.conf
+
+listener 1883 127.0.0.1
+allow_anonymous true
+persistence false
+log_dest none
+Добавим в конец bash-скрипта, строку
+
+python3 /opt/mmdvm-dash/mmdvm_dash.py > /dev/null 2>&1 &
+Перезапустим mqtt и зайдём браузером на http://ip-вашей-raspberry:8080 (не https а именно http)
+
+sudo systemctl restart mosquitto
+sudo systemctl enable mosquitto
+Чтобы вместо DMR ID были видны позывные, нужно обновить файл /opt/MMDVM-Host/DMRIds.dat
