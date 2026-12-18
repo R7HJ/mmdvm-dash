@@ -1,7 +1,7 @@
 ## mmdvm-dash
 Лёгкий дашборд (монитор) на python, для [обновлённого MMDVM-Host](https://github.com/g4klx), работающий через MQTT и не изнашивающий SD-карту в Raspberry Pi!
 
-Сначала [прочитайте статью](https://r7hj.gitverse.site/n/mmdvm-host.html) о том как собрать из исходников DV точку доступа.
+Сначала [прочитайте статью](https://r7hj.gitverse.site/n/mmdvm-host.html) о том как собрать hotspot из новых исходников g4klx.
 
 ![Скриншот](mmdvm-dash.png)
 
