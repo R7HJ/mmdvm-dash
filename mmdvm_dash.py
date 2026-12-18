@@ -54,7 +54,22 @@ RE_DSTAR_END = re.compile(
     r"D-Star, received (?:RF|network) end of transmission from ([A-Z0-9/ -]+?)\s+to\s+([A-Z0-9/ -]+?),\s*([\d.]+) seconds(?:, (\d+)% packet loss)?(?:, BER: ([\d.]+)%)?(?:, RSSI: ([-\d/]+ dBm))?",
     re.I,
 )
-
+RE_NXDN_START = re.compile(
+    r"NXDN,\s*(?:received\s+)?(?:RF|network)\s+(?:voice\s+)?(?:header|transmission|data)\s+from\s+([A-Z0-9/-]+)\s+to\s+(?:TG\s+)?([A-Z0-9/-]+)",
+    re.I,
+)
+RE_NXDN_END = re.compile(
+    r"NXDN,\s*(?:received\s+)?(?:RF|network)\s+end\s+of\s+(?:voice\s+)?transmission\s+from\s+([A-Z0-9/-]+)\s+to\s+(?:TG\s+)?([A-Z0-9/-]+),\s*([\d.]+)\s*seconds(?:,\s*(\d+)%\s*packet\s*loss)?(?:,\s*BER:\s*([\d.]+)%)?(?:,\s*RSSI:\s*([-\d/]+)\s*dBm)?",
+    re.I,
+)
+RE_P25_START = re.compile(
+    r"P25,\s*(?:received\s+)?(?:RF|network)\s+(?:voice\s+)?(?:header|transmission|data)\s+from\s+([A-Z0-9/-]+)\s+to\s+(?:TG\s+)?([A-Z0-9/-]+)",
+    re.I,
+)
+RE_P25_END = re.compile(
+    r"P25,\s*(?:received\s+)?(?:RF|network)\s+end\s+of\s+(?:voice\s+)?transmission\s+from\s+([A-Z0-9/-]+)\s+to\s+(?:TG\s+)?([A-Z0-9/-]+),\s*([\d.]+)\s*seconds(?:,\s*(\d+)%\s*packet\s*loss)?(?:,\s*BER:\s*([\d.]+)%)?(?:,\s*RSSI:\s*([-\d/]+)\s*dBm)?",
+    re.I,
+)
 
 def broadcast(event_type: str, data: Any):
     if not loop:
@@ -130,6 +145,8 @@ def handle_log_topic(service: str, line: str):
         ("DMR", RE_DMR_START, RE_DMR_END),
         ("YSF", RE_YSF_START, RE_YSF_END),
         ("D-Star", RE_DSTAR_START, RE_DSTAR_END),
+        ("NXDN", RE_NXDN_START, RE_NXDN_END),
+        ("P25", RE_P25_START, RE_P25_END),
     ):
         m = rx_start.search(line)
         if m:
