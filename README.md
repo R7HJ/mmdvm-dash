@@ -3,7 +3,7 @@
 
 Сначала [прочитайте статью](https://r7hj.gitverse.site/n/mmdvm-host.html) о том как собрать из исходников DV точку доступа.
 
-![Скриншот](mmdvm-dash.webp)
+![Скриншот](mmdvm-dash.png)
 
 ### Установка
 
