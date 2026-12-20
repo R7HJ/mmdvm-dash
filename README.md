@@ -62,12 +62,13 @@ log_dest none
 python3 /opt/mmdvm-dash/mmdvm_dash.py > /dev/null 2>&1 &
 ```
 
-Отдельный HTTP сервер не нужен!
-Перезапустите mqtt-брокер и зайдите браузером на http://ip-вашей-raspberry:8080 (*не https а именно http*). 
+Перезапустите mqtt-брокер. 
 
 ```bash
 sudo systemctl restart mosquitto
 sudo systemctl enable mosquitto
 ```
+
+Отдельный HTTP сервер не нужен! Зайдите браузером на http://ip-вашей-raspberry:8080 (*не https а именно http*). 
 
 R7HJ *(BM TG 250617)*
