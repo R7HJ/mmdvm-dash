@@ -62,7 +62,7 @@ log_dest none
 python3 /opt/mmdvm-dash/mmdvm_dash.py > /dev/null 2>&1 &
 ```
 
-Перезапустите mqtt-брокер. 
+Перезапустите mqtt-брокер и включите автозапуск. 
 
 ```bash
 sudo systemctl restart mosquitto
