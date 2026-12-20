@@ -184,7 +184,7 @@ def handle_log_topic(service: str, line: str):
                 "duration": f"{dur}s",
                 "loss": f"{loss}%" if loss is not None else "-",
                 "ber": f"{ber}%" if ber is not None else "-",
-                "rssi": rssi or "-",
+                "rssi": (rssi.split("/")[0].strip() if rssi else "-"),
             })
             return True
 
