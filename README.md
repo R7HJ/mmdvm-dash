@@ -69,6 +69,7 @@ sudo systemctl restart mosquitto
 sudo systemctl enable mosquitto
 ```
 
-Отдельный HTTP сервер не нужен! Зайдите браузером на `http://ip-вашей-raspberry:8080` (*не https а именно http*). 
+Отдельный HTTP сервер не нужен! 
+Зайдите браузером на `http://ip-вашей-raspberry:8080` (*не https а именно http*). 
 
 R7HJ *(BM TG 250617)*
